@@ -160,7 +160,7 @@ const createVideo = async()=>{
 <template>
 <div class="p-2"> 
     <div class=" flex items-center justify-between space-x-1">
-        <template  v-for="(item,index) in vf" >
+        <template v-for="item in vf" :key="item.value">
             <section class="aspect-item flex-1 rounded border-2 dark:border-neutral-700 cursor-pointer"  :class="{'active':sdinput.ratio==item.value}"  @click="sdinput.ratio=item.value">
                 <div class="aspect-box-wrapper mx-auto my-2 flex h-5 w-5 items-center justify-center">
                     <div class="aspect-box rounded border-2 dark:border-neutral-700" :style="item.s"></div>
@@ -213,11 +213,11 @@ const createVideo = async()=>{
     </section>
     <section class="mt-2">
         <div>参考图</div>
-        <div v-for="(item,i) in imgagRef" class="mt-1"><n-input size="small" placeholder="https://a.com/a.jpg" v-model:value="imgagRef[i]" @blur="blurChnage('image')" /></div>
+        <div v-for="(_item,i) in imgagRef" :key="i" class="mt-1"><n-input size="small" placeholder="https://a.com/a.jpg" v-model:value="imgagRef[i]" @blur="blurChnage('image')" /></div>
     </section>
      <section class="mt-2">
         <div>参考视频</div>
-         <div class="mt-1"  v-for="(item,i) in videoRef"><n-input size="small" placeholder="https://a.com/a.mp4"  v-model:value="videoRef[i]" @blur="blurChnage('mp4')" /></div>
+         <div class="mt-1" v-for="(_item,i) in videoRef" :key="i"><n-input size="small" placeholder="https://a.com/a.mp4" v-model:value="videoRef[i]" @blur="blurChnage('mp4')" /></div>
     </section>
     <section class="mt-2 flex justify-end items-center"> 
        

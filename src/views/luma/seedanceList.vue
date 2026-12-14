@@ -2,7 +2,6 @@
 import { seedanceStore, SeedanceTask } from '@/api/seedanceStore';
 import { onMounted, ref, watch } from 'vue';
 import {NEmpty, useMessage,NButton} from 'naive-ui'
-import { mlog } from '@/api';
 import { t } from '@/locales';
 import { homeStore } from '@/store/homeStore';
 import { SeedanceFeed } from '@/api/seedance';
@@ -15,14 +14,6 @@ const st= ref({pIndex:-1});
 const initLoad=()=>{
     let arr = csuno.getObjs();
     list.value= arr.reverse()
-}
-
-const deleteGo=(item:SeedanceTask)=>{
-    mlog('deleteGo',item )
-    if( csuno.delete( item.id)){ 
-        ms.success( t('common.deleteSuccess'))
-        initLoad()
-    }
 }
 
 watch(()=>homeStore.myData.act, (n)=>{

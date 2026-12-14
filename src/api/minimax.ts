@@ -40,7 +40,7 @@ export const  getUrl=(url:string)=>{
 
 export const minimaxFetch=(url:string,data?:any,opt2?:any )=>{
     mlog('runwayFetch', url  );
-    let headers= opt2?.upFile?{}: {'Content-Type':'application/json'}
+    let headers: Record<string, string> = opt2?.upFile ? {} : { 'Content-Type': 'application/json' }
      
     if(opt2 && opt2.headers ) headers= opt2.headers;
 
