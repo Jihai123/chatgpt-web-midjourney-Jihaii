@@ -5,6 +5,7 @@ import { ref ,computed,watch, onMounted,h} from "vue";
 import {gptConfigStore, homeStore,useChatStore} from '@/store'
 import { mlog,chatSetting } from "@/api";
 import { t } from "@/locales";
+import { previousModelAnnouncementTitle } from "./modelAnnouncement";
 
 import AiModelServer from "./aiModelServer.vue";
  
@@ -35,8 +36,8 @@ const curatedModelGroups = [
         "value": "standard/claude-sonnet-5-5"
       },
       {
-        "label": "Gemini 4 Argon｜标准·综合",
-        "value": "standard/gemini-4-argon"
+        "label": "Gemini 4 Neon｜标准·综合",
+        "value": "standard/gemini-4-neon"
       },
       {
         "label": "Grok 4.7｜标准·主流新款",
@@ -74,6 +75,10 @@ const curatedModelGroups = [
         "value": "basic/gemini-3.8-flash"
       },
       {
+        "label": "DeepSeek V4.1 Flash｜中文推理",
+        "value": "deepseek-v4.1-flash"
+      },
+      {
         "label": "DeepSeek V4.1 Flash｜经济中文",
         "value": "deepseek-v4.1-flash-1017"
       },
@@ -93,12 +98,28 @@ const curatedModelGroups = [
     "label": "高阶旗舰 · 费用较高，按需选择",
     "children": [
       {
+        "label": "GPT 6.3 Astra｜Standard 高阶",
+        "value": "standard/gpt-6.3-astra"
+      },
+      {
+        "label": "GPT 6.3 Astra｜按原型号计费",
+        "value": "gpt-6.3-astra"
+      },
+      {
         "label": "GPT 6.2 Astra｜Standard 高阶",
         "value": "standard/gpt-6.2-astra"
       },
       {
         "label": "Claude Opus 5.5｜Standard 高阶",
         "value": "standard/claude-opus-5-5"
+      },
+      {
+        "label": "Claude Opus 5.5｜按原型号计费",
+        "value": "claude-opus-5-5"
+      },
+      {
+        "label": "Gemini 4 Neon｜按原型号计费",
+        "value": "gemini-4-neon"
       },
       {
         "label": "Gemini 4 Carbon｜Standard 高阶",
@@ -134,6 +155,14 @@ const curatedModelGroups = [
     ]
   }
 ];
+const updatedArtModelIds = [
+    "standard/gpt-6.3-astra",
+    "gpt-6.3-astra",
+    "standard/gemini-4-neon",
+    "gemini-4-neon",
+    "claude-opus-5-5",
+    "deepseek-v4.1-flash"
+];
 const config = ref({maxToken:16384});
 const st= ref({openMore:false,isShow:false ,server:'' });
 const voiceList= computed(()=>{
@@ -156,6 +185,11 @@ const modellist = computed(() => {
     });
     // 兼容已缓存的旧版前端：服务端可能下发 -all,model1,model2...
     // 对于新版界面，把 -all 当作允许清单；保留最新模型中文分组而非退化为裸 ID。
+    const legacyFeaturedGemini = custom.indexOf("standard/gemini-4-argon");
+    if (allRemoved && legacyFeaturedGemini >= 0 &&
+        homeStore.myData.session.notify?.includes(previousModelAnnouncementTitle)) {
+        custom.splice(legacyFeaturedGemini, 1, ...updatedArtModelIds);
+    }
     const allowed = allRemoved ? new Set(custom) : null;
     groups = groups.map(g => ({
         ...g, children: g.children.filter((m: any) =>

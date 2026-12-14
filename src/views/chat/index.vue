@@ -40,6 +40,7 @@ import aiGPT from "../mj/aiGpt.vue";
 import AiSiderInput from "../mj/aiSiderInput.vue";
 import aiGptInput from "../mj/aiGptInput.vue";
 import AiTextSetting from "../mj/aiTextSetting.vue";
+import { refreshModelAnnouncement } from "../mj/modelAnnouncement";
 import { useUserStore } from "@/store";
 
 let controller = new AbortController();
@@ -87,6 +88,9 @@ const userStore = useUserStore();
 const userInfo = computed(() => userStore.userInfo);
 
 const backgroundImage = computed(()=>userInfo.value.backgroundImage ?? "");
+const modelAnnouncement = computed(() =>
+  refreshModelAnnouncement(homeStore.myData.session.notify ?? "")
+);
 
 function handleSubmit() {
   //onConversation() //把这个放到aiGpt
@@ -642,8 +646,8 @@ const ychat = computed(() => {
               <AiTextSetting />
             </div>
             <div
-              v-else-if="homeStore.myData.session.notify"
-              v-html="homeStore.myData.session.notify"
+              v-else-if="modelAnnouncement"
+              v-html="modelAnnouncement"
               class="text-neutral-300 mt-4"
             ></div>
             <div
