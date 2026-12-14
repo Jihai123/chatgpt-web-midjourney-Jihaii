@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {NSelect, NInput,NSlider, NButton, useMessage,NTag,NPopselect ,NAvatar, NSwitch} from "naive-ui"
 import type { SelectRenderLabel, SelectRenderTag } from 'naive-ui'
+import type { SelectOption } from 'naive-ui'
 import { ref ,computed,watch, onMounted,h} from "vue";
 import {gptConfigStore, homeStore,useChatStore} from '@/store'
 import { mlog,chatSetting } from "@/api";
@@ -213,6 +214,11 @@ const modellist = computed(() => {
     });
     return groups;
 });
+const filterModel = (pattern: string, option: SelectOption) => {
+    const query = pattern.toLowerCase();
+    return String(option.value ?? '').toLowerCase().includes(query)
+        || (typeof option.label === 'string' && option.label.toLowerCase().includes(query));
+};
 const isHistoricalModel = computed(() =>
     !curatedModelGroups.some(g => g.children.some(m => m.value === nGptStore.value?.model))
 );
@@ -283,7 +289,7 @@ const serverSuccess=(s:any)=>{
     </div>
     <div  class="!w-[70%] flex justify-end items-center " >
        <div> 
-        <n-select v-model:value="nGptStore.model" :options="modellist" size="small" filterable placeholder="选择最新模型或费用档位" />
+        <n-select v-model:value="nGptStore.model" :options="modellist" :filter="filterModel" size="small" filterable placeholder="选择最新模型或费用档位" />
         <div v-if="isHistoricalModel" class="text-[11px] text-amber-600 dark:text-amber-400">当前沿用历史模型；可在上方选择最新标准版或经济版。</div>
        </div>
        <div class=" pl-2" > 
