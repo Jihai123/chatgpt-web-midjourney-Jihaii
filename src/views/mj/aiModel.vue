@@ -33,6 +33,14 @@ const curatedModelGroups = [
         "value": "standard/gpt-6.2-sol"
       },
       {
+        "label": "Claude Sonnet 5.6｜标准",
+        "value": "standard/claude-sonnet-5-6"
+      },
+      {
+        "label": "Gemini Helium｜标准",
+        "value": "standard/gemini-helium"
+      },
+      {
         "label": "Claude Sonnet 5.5｜标准·写作编程",
         "value": "standard/claude-sonnet-5-5"
       },
@@ -72,8 +80,8 @@ const curatedModelGroups = [
         "value": "basic/claude-sonnet-5-5"
       },
       {
-        "label": "Gemini 3.8 Flash｜Basic 经济版",
-        "value": "basic/gemini-3.8-flash"
+        "label": "Gemini Helium｜Basic 经济版",
+        "value": "basic/gemini-helium"
       },
       {
         "label": "DeepSeek V4.1 Flash｜中文推理",
@@ -113,6 +121,22 @@ const curatedModelGroups = [
       {
         "label": "Claude Opus 5.5｜Standard 高阶",
         "value": "standard/claude-opus-5-5"
+      },
+      {
+        "label": "Claude Opus 5.6｜标准",
+        "value": "standard/claude-opus-5-6"
+      },
+      {
+        "label": "Claude Sonnet 5.6｜原型号",
+        "value": "claude-sonnet-5-6"
+      },
+      {
+        "label": "Gemini Helium｜原型号",
+        "value": "gemini-helium"
+      },
+      {
+        "label": "Claude Opus 5.6｜原型号",
+        "value": "claude-opus-5-6"
       },
       {
         "label": "Claude Opus 5.5｜按原型号计费",
@@ -157,6 +181,13 @@ const curatedModelGroups = [
   }
 ];
 const updatedArtModelIds = [
+    "standard/claude-sonnet-5-6",
+    "claude-sonnet-5-6",
+    "standard/gemini-helium",
+    "gemini-helium",
+    "standard/claude-opus-5-6",
+    "claude-opus-5-6",
+    "basic/gemini-helium",
     "standard/gpt-6.3-astra",
     "gpt-6.3-astra",
     "standard/gemini-4-neon",
@@ -190,6 +221,8 @@ const modellist = computed(() => {
     if (allRemoved && legacyFeaturedGemini >= 0 &&
         homeStore.myData.session.notify?.includes(previousModelAnnouncementTitle)) {
         custom.splice(legacyFeaturedGemini, 1, ...updatedArtModelIds);
+        const retired = custom.indexOf("basic/gemini-3.8-flash");
+        if (retired >= 0) custom.splice(retired, 1);
     }
     const allowed = allRemoved ? new Set(custom) : null;
     groups = groups.map(g => ({
